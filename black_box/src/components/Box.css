@@ -1,0 +1,11 @@
+.box_input{
+    width: 100px;
+    height: 100px;
+    transform: translate(-100px, -85px);
+    opacity: 0;
+}
+
+.box_img{
+    width: 100px;
+    height: 100px;
+}

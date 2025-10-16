@@ -1,0 +1,46 @@
+body{
+    background-color: black;
+}
+
+.Box{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-25%, -50%);
+}
+
+/* src/App.css (дополни или замени существующее) */
+
+.charts-row {
+    display: flex;
+    gap: 16px;            /* отступ между графиками */
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: 16px;
+    flex-wrap: wrap;      /* на узких экранах графики упадут вниз */
+}
+
+/* каждая карточка занимает максимум половину ширины, но не меньше 320px */
+.chart-card {
+    flex: 1 1 48%;        /* grow, shrink, basis */
+    min-width: 320px;
+    background: rgba(255,255,255,0.03);
+    padding: 12px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* заголовок карточки */
+.chart-title {
+    color: white;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* мелкая адаптивность: на очень узких экранах растягиваем на 100% */
+@media (max-width: 700px) {
+    .chart-card {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+}
