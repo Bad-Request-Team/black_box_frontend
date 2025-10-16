@@ -44,3 +44,32 @@ body{
         min-width: 0;
     }
 }
+
+.last-grid {
+    display: flex;
+    gap: 35%;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* колонки */
+.last-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 22%;
+}
+
+/* строка ключ:значение */
+.last-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.02);
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #ffffff;
+    box-sizing: border-box;
+    font-size: 30px;
+}
