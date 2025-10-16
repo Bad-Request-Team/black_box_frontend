@@ -1,4 +1,3 @@
-// src/App.tsx
 import './App.css';
 import React from 'react';
 import ReactApexChart from 'react-apexcharts';
@@ -49,12 +48,15 @@ const ChartBlock: React.FC<ChartBlockProps> = ({ title, numbers }) => {
             xaxis: { type: 'category', categories: points.map((p) => p.x) },
             yaxis: { opposite: false },
             legend: { horizontalAlign: 'left' },
-            tooltip: { x: { formatter: (val: any) => `id ${val}` }, y: { formatter: (val: any) => String(val) } },
+            tooltip: {
+                x: { formatter: (val: any) => `id ${val}` },
+                y: { formatter: (val: any) => String(val) }
+            },
             grid: {
                 borderColor: 'rgba(255,255,255,0.00)',
                 strokeDashArray: 4,
                 xaxis: { lines: { show: true } },
-                yaxis: { lines: { show: false } } // <-- убираем горизонтальные линии
+                yaxis: { lines: { show: false } }
             }
         }
     });
@@ -68,54 +70,47 @@ const ChartBlock: React.FC<ChartBlockProps> = ({ title, numbers }) => {
 };
 
 const App: React.FC = () => {
-    const avgSpeed = threadMessageV?.avg_speed ?? [];
     const aggressive = threadMessageV?.aggressive_percent ?? [];
-
-    const hasAvg = Array.isArray(avgSpeed) && avgSpeed.length > 0;
     const hasAgg = Array.isArray(aggressive) && aggressive.length > 0;
-    const anyCharts = hasAvg || hasAgg;
 
-    // Готовим список пар [ключ на русском, значение]
+    // Готовим список значений из "last"
     const last = lastMessageV;
     let lastItems: [string, string | number][] = [];
     let left: [string, string | number][] = [];
     let right: [string, string | number][] = [];
 
-    if (last?.drivers_count) {
+    if (last?.drivers_count !== undefined) {
         lastItems = [
             ['Всего водителей', last.drivers_count],
             ['Агрессивных водителей', last.aggressive_drivers_count],
             ['Обычных водителей', last.normal_drivers_count],
             ['Резких торможений', last.abrupt_braking_count],
             ['Резких ускорений', last.abrupt_acceleration_count],
-            ['Максимальная скорость', last.max_speed],
-            ['Минимальная скорость', last.min_speed]
+            ['Средняя скорость', last.avg_speed],
+            ['Средний угол поворота', last.avg_angle],
+            ['Среднее ускорение', last.avg_acc]
         ];
+
         const mid = Math.ceil(lastItems.length / 2);
         left = lastItems.slice(0, mid);
         right = lastItems.slice(mid);
-
     }
-
-
-
 
     return (
         <div className="App" style={{ padding: 16 }}>
-            {/* сверху графики */}
-            {anyCharts ? (
+            {/* один график */}
+            {hasAgg && (
                 <div className="charts-row" role="region" aria-label="Charts">
-                    {hasAvg && <ChartBlock title="Средняя скорость" numbers={avgSpeed} />}
-                    {hasAgg && <ChartBlock title="Процент агрессивных водителей" numbers={aggressive} />}
+                    <ChartBlock title="Процент агрессивных водителей" numbers={aggressive} />
                 </div>
-            ) : null}
+            )}
 
-            {/* коробка (Box) посередине */}
+            {/* коробка посередине */}
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: 18 }}>
                 <Box />
             </div>
 
-            {/* под коробкой — два столбца с элементами last */}
+            {/* таблица снизу */}
             {lastItems.length > 0 && (
                 <div className="last-grid" style={{ marginTop: "10%" }}>
                     <div className="last-column">
